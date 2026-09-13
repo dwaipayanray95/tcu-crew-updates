@@ -1,3 +1,16 @@
+## v3.27.16 - 2026-09-13
+
+### Fixed
+
+* Removed dead code in the admin employee profile page that was causing Flutter analyze checks to fail in CI.
+
+<details><summary>Full commit list</summary>
+
+- ci(release): use cheapest Gemini Flash model first for release notes (e3d301b)
+- fix(admin): remove dead code failing CI's flutter analyze (c2a6114)
+
+</details>
+
 ## v3.22.12 - 2026-09-03
 
 ### Fixed

@@ -1,3 +1,33 @@
+## v3.40.0 - 2026-10-01
+
+### New
+* Added minisign signature verification for app updates prior to installation.
+* Implemented per-device key signing for LAN P2P requests.
+* Introduced a server-side shift integrity guard and database audit logging.
+* Added a device registry service for tracking connected devices.
+
+### Improved
+* Migrated the Android build setup and Gradle wrapper to Gradle 9 and AGP 9 DSL compatibility.
+* Updated CI workflows to delete run artifacts after publishing and restructured release pipelines.
+
+### Fixed
+* Made database security policies (`policies.sql`) safe to re-run.
+
+<details><summary>Full commit list</summary>
+
+- ci(release): delete run artifacts after publishing (da10099)
+- ci: update android build setup in release workflows for gradle 9 compatibility (dd28614)
+- fix(db): make policies.sql safe to re-run (7bcf2ca)
+- chore: bump version to 3.40.0 (5ab7b34)
+- feat(updater): verify minisign signature before installing (e112129)
+- feat(lan): sign LAN P2P requests with per-device keys (21fecc0)
+- feat(db): server-side shift integrity guard (12a10ef)
+- build(android): migrate app Gradle script to AGP 9 DSL (6de30f6)
+- feat: harden DB/LAN security, add audit log, device registry, CI and tests (db8392c)
+- build(android): upgrade gradle wrapper to 9.1.0 for AGP 9.0.1 compatibility (8ab774c)
+
+</details>
+
 ## v3.27.16 - 2026-09-13
 
 ### Fixed

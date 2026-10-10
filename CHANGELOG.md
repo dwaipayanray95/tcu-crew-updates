@@ -1,3 +1,85 @@
+## v5.4.0 - 2026-10-10
+
+### New
+* **In-App Help:** Added a built-in help section and updated documentation covering app workflows, attendance policies, and system setup.
+* **Safe Sign-Out Flow:** Added safeguards to prevent data loss by checking for unsynced offline data before allowing sign-out.
+* **Activity Privacy Controls:** Added settings for personal device monitoring, personal-title filtering, and privacy retention rules.
+* **Admin Storage Card:** Added an admin dashboard component to view current storage usage.
+* **Database Management & Backups:** Migrated to a database-as-code workflow with schema migration checks, automated nightly encrypted database backups, and monthly Google Drive backup workflows.
+
+### Improved
+* **Automated Release Pipeline:** Updated release workflows so pushing to main automatically deploys database changes, builds the app, and publishes releases.
+* **Shift & Attendance Tracking:** Upgraded shift handling with server heartbeats, auto-close logic, manual clock-out evidence prompts, and long-shift checks.
+* **Dashboard & App Performance:** Added a shared minute-tick provider for synchronized time displays, offloaded heavy tasks (large backup decoding and attachment zipping) from the UI thread, and paused polling when the app is obscured.
+* **Codebase Cleanup:** Removed the legacy Go backend service, dead connectivity services, and unused search/sharing methods.
+
+### Fixed
+* Corrected leave request status logic so user cancellations do not overwrite prior admin decisions.
+* Ensured offline leave and dispute changes are retained during sync operations.
+* Updated open shift calculations to track active shifts as ongoing instead of defaulting to 8-hour estimates.
+* Fixed desktop window focus routing when navigating to specific views.
+
+<details><summary>Full commit list</summary>
+
+- Release: one click on main creates the tag, deploys the DB, builds and publishes (46b0440)
+- Release: publish also requires the database step to pass; doc fixes (72a582e)
+- Help: late cut-off is an admin setting; nightly job comment (c794731)
+- docs: refresh README, add how-it-works, owner setup and release guides; update database, backlog, audit and context docs (2ac2e66)
+- Release runs the database step first; DB deploy becomes reusable (8d74ef6)
+- Phase 7 review fixes (9271088)
+- Monthly Drive backup workflow, docs, specs, version 5.4.0 (0676f74)
+- Shared minuteTickProvider for clock, dashboard, hours and presence (fadd590)
+- Board expiry at render time; admin live poll 60s only while visible and focused (5e79526)
+- MCP Storage card and admin_storage_usage() RPC (2755eb0)
+- Remove backend/ Go service and its workflows (76f3eb0)
+- Dashboard: refresh time-based content once a minute (a702665)
+- RepaintBoundary around board ticker (66f4e9a)
+- Zip reimbursement attachments and decode large backups off the UI isolate (bc8270b)
+- Remove unreferenced ClickUp/search/sharing methods (60e6798)
+- Narrow shell/dashboard watches, debounce admin realtime reloads, remove dead ConnectivityService (3a5d6de)
+- Isolate dashboard clock into LiveClock, consolidate formatting helpers (a185632)
+- Version 5.3.1 (6630200)
+- Phase 6: data integrity and attendance policy (5.3.0) (9640595)
+- Version 5.2.0 (Phase 4 in-app Help and fixes, Phase 5 activity privacy) (412d4dd)
+- Phase 5: activity privacy (personal devices, personal-title filter, retention) (e54f00a)
+- docs: Phase 5 spec (activity monitoring, personal devices, retention) (e495fc8)
+- Leave cancel: don't show 'cancelled' when an admin decided it first (b8566f9)
+- Phase 4: in-app Help, plus leave/dispute fixes found while writing it (5ddb597)
+- style: dart format the files Phase 4 touches (no code change) (4e2e8a4)
+- docs: Phase 3 live; owner guide for the DB workflows; backlog updated (0721376)
+- Phase 3B: live schema as readable files, baseline migration, real-schema tests (5.0.1) (da39a6c)
+- Phase 3: workflows connect with SUPABASE_DB_URL only; deploy is manual (6bab0db)
+- Phase 3: nightly encrypted database backup; version 5.0.0 (155360b)
+- Phase 3A: database-as-code pipeline (baseline, deploy, drift) and legacy SQL freeze (5ba4324)
+- docs(backlog): phases 1-2 built and merged, awaiting owner testing (bde52ea)
+- Phase 2 review fixes: safe automatic sign-out, no double sends, owned outboxes (0b75c2e)
+- Phase 2: manual test checklist for safe sign-out (907531b)
+- Phase 2: safe sign-out that never loses unsynced data (251f430)
+- docs(spec): phase 2 safe sign-out design (9959a84)
+- chore(supabase): ready-to-paste Phase 1 SQL file (de95559)
+- docs: checklist scenario 8 moves activity back too, matches the adopted reason (0373571)
+- Phase 1 (app): pull from the cloud when the server refuses a heartbeat (dc6acd6)
+- Phase 1 follow-up (database): a manual close after an auto-close keeps its reason (9f40c80)
+- docs: Phase 1 manual test checklist for the owner (364589a)
+- Phase 1 item 4b: route existing show/focus calls through WindowFocus (8aa020b)
+- Phase 1 fixes (app): auto clock-outs survive consolidation; own shift history label (43cf11d)
+- Phase 1 fixes (app): manual clock-out evidence, conditional closes, persisted prompts (0173132)
+- Phase 1 follow-up (database): server close events, auto-close counts on day summaries (f5d2b08)
+- Phase 1 fix S2: count any open shift as ongoing, never as a guessed 8h (c21028d)
+- test: recovery without evidence now closes at clock-in (Phase 1 rule) (bea73dc)
+- WIP Phase 1 (app): unfinished builder work, saved after interruption (027f29b)
+- Phase 1 (database): polish - tombstone check for admins, empty device id, employee_id merge (c44d4ec)
+- Phase 1 (database): scope auto-close evidence, tombstones, atomic consolidation (4a1bcd5)
+- Phase 1 (database): review fixes - old-app evidence, consolidation, notifications (aa54bd0)
+- Phase 1 (database): heartbeat, end_reason, shift_events, server auto-close (daf5824)
+- docs(spec): long-shift check at 8h; define bring-to-front behaviour (97a1e41)
+- docs(spec): phase 1 forgot-to-clock-out design (3acc35a)
+- docs(backlog): organize work into phases (1ad2667)
+- docs: add BACKLOG.md with agreed priorities and decisions (f96fb3b)
+- fix: keep offline leave/dispute changes, scope shift sync to owner; add audit report (e602749)
+
+</details>
+
 ## v3.40.0 - 2026-10-01
 
 ### New

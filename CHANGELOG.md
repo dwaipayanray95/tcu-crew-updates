@@ -1,3 +1,61 @@
+## v6.1.0 - 2026-11-04
+
+### New
+* **Push Notifications:** Integrated FCM push notification delivery, support for background/closed app notifications, and desktop client handling.
+* **Dedicated Go Backend:** Restored and expanded `tcu-backend` to handle ClickUp webhook ingestion, push event fan-out, and task queues.
+* **LAN TLS Security:** Added encrypted local area network communication with certificate pinning.
+* **VPS Deployment Scripting:** Added single-script VPS bootstrapping (`setup-vps.sh`), HTTPS via Caddy reverse proxy, container hardening, and systemd auto-update timers.
+
+### Improved
+* **Admin MCP:** Redesigned layout with full-screen support, a responsive grid, and updated security and device cards.
+* **LAN P2P File Sharing:** Upgraded peer-to-peer transfers with resume support, file verification, improved accounting, and removed bearer auth requirements.
+* **Storage & Encryption:** Switched database crypto to `pointycastle 4` (AES-CBC) and moved reimbursement file storage to the app-support directory to prevent Windows Defender Controlled Folder Access blocks.
+* **Help & Documentation:** Added help content for Settings tabs and MCP cards; updated VPS and Firebase setup guides.
+* **Dependency Upgrades:** Updated key dependencies including `window_manager` (0.6), `tray_manager` (0.8), and `google_fonts` (9).
+
+### Fixed
+* **Overnight Push Notifications:** Fixed an issue where notifications stopped arriving if the app was left running overnight.
+* **Statistics Accuracy:** Resolved missing weeks in breakdown dialogs, standard clock-in averaging rules, and day-based window calculations.
+* **ClickUp Webhook Setup:** Reordered ClickUp initialization so webhooks register last after setup completes.
+* **API Security & Privacy:** Enabled Supabase JWT validation and hid version information on public health/ping endpoints.
+* **CI Quality Job:** Installed required GTK/X11 headers before running Linux test suites.
+
+<details><summary>Full commit list</summary>
+
+- Revert firebase_core/firebase_messaging to the 4.x/16.x majors (29d8e7b)
+- Release: install GTK/X11 headers before tests in the quality job (f865832)
+- Version 6.1.0 (94279c2)
+- Drop `encrypt` for pointycastle AES-CBC; upgrade pointycastle 4 (83420c3)
+- Upgrade window_manager 0.6, tray_manager 0.8, google_fonts 9 (8a7a63b)
+- Update dependencies to latest compatible versions (bf846d9)
+- Restore the DatabaseService import in push_service.dart (c0dc73c)
+- help: cover Settings tabs and the newer MCP cards (0cadaf6)
+- Version 6.0.0 (73ae39a)
+- Show a notification when a push arrives and the app is closed (880c83e)
+- Push notifications: database, sender, fan-out and the Flutter client (dd44abd)
+- add google json for Firebase functions (2218b3c)
+- Document the Firebase setup; stop service account keys reaching git (79c0194)
+- docs: refresh owner, user and backlog docs for 5.5.1 state (a0f9728)
+- Verify Supabase JWTs; stop the public ping reporting its version (0cecc26)
+- Reorder the ClickUp setup so the webhook is registered last (27b2788)
+- Fix notifications not arriving in an app left running overnight (#11) (91bcc33)
+- Store reimbursement files in app-support dir to avoid Defender Controlled Folder Access (5.5.1) (e0cd15a)
+- Detect a foreign web server correctly; distinguish no-route from no-DNS (c3934e5)
+- Support an existing reverse proxy instead of always starting our own Caddy (68c66a2)
+- Give the containers real DNS resolvers (5164e55)
+- Ship setup-vps.sh inside the image so the VPS can bootstrap from a token (509b11d)
+- Do not assume sudo exists in setup-vps.sh (87d4342)
+- Harden the container; fix auto-updates failing silently for a private image (50c69b3)
+- Replace Watchtower with a systemd timer; one script for the whole VPS setup (613a8b0)
+- Put Caddy in front of tcu-backend for HTTPS; replace the bundle scripts (ab4af9f)
+- Restore tcu-backend and move ClickUp webhook ingestion to it (b969bb1)
+- LAN TLS with certificate pinning; version 5.5.0 (dad3ea3)
+- LAN P2P: fix transfer accounting, add resume/verification, drop bearer auth (c0e0b86)
+- Stats accuracy: fix lost weeks in breakdown dialogs, one avg clock-in rule, day-based windows (5.4.1) (8faa712)
+- Admin MCP: full-screen layout, device cards, responsive grid (107637c)
+
+</details>
+
 ## v5.4.0 - 2026-10-10
 
 ### New

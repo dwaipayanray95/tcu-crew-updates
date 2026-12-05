@@ -1,3 +1,42 @@
+## v6.2.1 - 2026-12-05
+
+### New
+* **Reimbursements v2**: Implemented the full Reimbursements v2 feature set, including a redesigned database schema, backend RPCs, automated security tests, and data layer sync services.
+* **Employee Reimbursements UI**: Added a new employee interface for filing and tracking reimbursement requests.
+* **Admin Reimbursements Management**: Added a dedicated Reimbursements tab in the Admin dashboard for reviewing and managing crew requests.
+
+### Fixed
+* **Multi-Device Clock-In**: Fixed an issue where clocking in from a second device could result in lost hours.
+* **Draft Edits with Stale IDs**: Resolved a database issue to allow editing drafts when an `employee_id` is stale.
+* **Database Drift**: Aligned shift table permission grants with the live environment to fix DB drift check failures.
+* **Reimbursements Edge Cases**: Addressed Phase 2 review findings, fixing filing race conditions, migration bugs, and code generation issues.
+
+### Improvements
+* **CI & Android Builds**: Updated Android release builds to JDK 21, pinned Flutter 3.50 compatibility fixes, and capped Gradle memory with timeouts to prevent build hangs.
+* **Dependencies**: Upgraded `window_manager` and `tray_manager` for compatibility with Dart 3.14.
+* **Documentation**: Updated and corrected Reimbursements v2 specifications, filing workflows, and administrative docs.
+
+<details><summary>Full commit list</summary>
+
+- CI: use JDK 21 for Android release builds (2c2f3f0)
+- Cap Gradle memory and add a timeout for CI Android builds (c72440c)
+- Fix Android release build for Flutter 3.50; pin Flutter version (568cc03)
+- Bump version from 6.1.0 to 6.2.1 (7eb5feb)
+- Align shift table grants with live to fix db-drift check (cd18033)
+- docs(reimbursements): correct filing order and stale names in v2 docs (31de5f5)
+- chore(reimbursements): finalize Reimbursements v2 docs and admin updates (3611048)
+- Implement Phase 4 admin Reimbursements tab (de73769)
+- Implement Phase 3 employee reimbursements UI and tracking (1b2a5ea)
+- build(deps): upgrade window_manager and tray_manager for Dart 3.14 compatibility (86e45ab)
+- fix(reimbursements): address Phase 2 review findings (codegen, filing race, migration, tests) (2fa32aa)
+- Implement Reimbursements v2 app data layer (Phase 2) (e045bca)
+- fix(db): let draft edits through with a stale employee_id; no legacy drafts (d9ca043)
+- feat(db): add Reimbursements v2 schema, RPCs, and security tests (57ea260)
+- Add Reimbursements v2 spec (shared tracker + admin manager) (a0cb22a)
+- Fix lost hours when clocking in on a second device (53478d5)
+
+</details>
+
 ## v6.1.0 - 2026-11-04
 
 ### New

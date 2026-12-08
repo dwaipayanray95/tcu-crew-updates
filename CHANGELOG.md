@@ -1,3 +1,48 @@
+## v6.3.10 - 2026-12-08
+
+### New
+
+* **Progressive Web App Support:** TCU Crew can now run as an installable web app (including iPhone home screen support) with Web Push notifications.
+* **Admin Reimbursement Exports & Filtering:** Filter claims by date range, export selected claims, include Google Drive links in CSV exports, and download claims with attachments as a ZIP file.
+* **Android Remote Wake on Force Update:** Force updates triggered by admins now send FCM notifications to wake closed Android devices.
+* **Draft Reimbursement Summary:** Added a draft summary card to track unsubmitted reimbursements.
+
+### Improved
+
+* **Admin Control Center Redesign:** Reorganized top-level navigation, header, Staff view, and Staff crew grid, while compacting vertical header space.
+* **Admin Reimbursements View:** Streamlined claim management with collapsible and grouped claim views.
+* **Leave & Shift Dispute UI:** Replaced manual time input with a clock picker for shift dispute time selection, polished the overall layout, and added a "Clear All" button to the notification popover.
+* **Reimbursement Attachment UX:** Upgraded attachment picker workflows across mobile and desktop.
+* **Desktop Title Bar:** Maintained desktop title bar visibility across all application routes.
+* **App Quotes:** Added new motivational and clock-out quotes.
+* **App Updater:** Removed the beta updater channel.
+
+### Fixed
+
+* Corrected app metadata issues in the Windows installer.
+
+<details><summary>Full commit list</summary>
+
+- Fix Windows installer app metadata and update reimbursement summary tests (6107aaf)
+- Update version to 6.3.10+51 (177e0cd)
+- fix(web): let tcu-web start; turn on web push (95637b4)
+- feat(web): run TCU Crew as an installable web app (iPhone home screen) (d78eb18)
+- Redesign Admin Control Center layout, Staff view, and top-level navigation (3db9286)
+- feat(updater): wake closed Android devices on force update and drop beta channel (de72e46)
+- Redesign Admin Control Center header and Staff crew grid (cdc3497)
+- feat(updater): wake closed Android devices on admin force-update via FCM (5fd4f06)
+- Admin reimbursements: Drive links in CSV, export with files (ZIP) (d01739a)
+- Add new motivational and clock-out quotes (b7d5694)
+- Use clock picker for shift dispute time selection (143ec2b)
+- Polish Leave & Dispute UI and add Clear All to notification popover (3a73441)
+- Keep desktop title bar visible across routes and add draft reimbursement summary card (fe19465)
+- Improve reimbursement attachment picker UX across desktop and mobile (7b5ad72)
+- Reorganize admin reimbursements layout with grouped and collapsible views (f9e6c06)
+- Compact admin dashboard header to reclaim vertical space (828241d)
+- Admin reimbursements: export ticked claims, filter by date range (971e47a)
+
+</details>
+
 ## v6.2.1 - 2026-12-05
 
 ### New

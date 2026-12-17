@@ -1,3 +1,74 @@
+## v6.9.10 - 2026-12-17
+
+### New
+
+* **Zoho Books Integration for Reimbursements**: Added full v3 workflow support, including automated bill creation, payment polling, OAuth token management, webhooks, and vendor-matching safeguards.
+* **Admin Launcher Hub**: Redesigned the Admin Control Center into a full-screen app-launcher hub with standardized back-button navigation and Escape key support across all admin tools.
+* **Admin Monitoring Suite**: Added a dedicated monitoring workspace for system health, server logs with pinned filters, job retries, and update/restart controls.
+* **Nightly Drive Backups**: Replaced legacy GitHub workflows with automated nightly database backups to Google Drive, managed via a new Admin Backups card.
+
+### Improved
+
+* **One-Step Reimbursement Approvals**: Admins can now edit, categorize, and approve claims in a single action within a redesigned review modal.
+* **Notifications & Date Selection**: Redesigned notifications for cleaner, human-readable leave titles and dates, and replaced manual typing in date range inputs with calendar date pickers.
+* **P2P File Transfer Performance**: Coalesced disk writes for P2P uploads, canonicalized transfer keys, and accelerated database reads for activity events.
+* **VPS Deployment Resilience**: Updated `setup-vps.sh` to preserve existing unmanaged environment settings (like Zoho variables) on script re-runs.
+
+### Fixed
+
+* **Windows LAN Transfers**: Resolved Windows white-screen crashes and Quick Save path failures when receiving file offers over the LAN.
+* **Reimbursement Attachments & Checks**: Fixed Google Drive attachment downloads in review modals, resolved bulk/single approval check logic, and fixed missing-receipt alert messages.
+* **Inline Leave Validation**: Leave request validation errors now render inline within the modal.
+* **Backup Service Resiliency**: Fixed an issue where invalid backup settings would halt the entire backup daemon.
+
+<details><summary>Full commit list</summary>
+
+- Update version to 6.9.10+52 (52cd48d)
+- Simplify notification panel and format leave notifications cleanly (13aeb91)
+- Make leave notification titles and dates human-readable (d9ff37b)
+- Show leave request validation errors inline inside the modal (25c7fd6)
+- Use calendar date pickers instead of manual typing in DateRangeInput (e372abb)
+- Align Admin Monitoring view with new design language and pin log filters (4da646f)
+- Make Admin apps true full-screen routes with standard back and Escape navigation (ba4db68)
+- Make all Admin apps true full-screen routes and align Monitoring with the new design (1246677)
+- Make all desktop Admin apps true full-screen routes with standardized ShadBackButton and align Monitoring UI (db788af)
+- Push all desktop Admin apps as true full-screen routes (450dc1d)
+- Align Admin Monitoring view with the redesigned Admin design language (19a1f55)
+- Add admin Monitoring tab: health, logs, job retry, restart/update (e74cccc)
+- Remove "Opens in full screen" label from Admin hub (268c8d5)
+- zoho: only reuse a vendor contact whose email matches exactly (735deb7)
+- setup-vps.sh: keep settings it does not manage (Zoho, hand-added) on re-run (42372cc)
+- Redesign Admin Control Center as an app-launcher hub and make Reimbursements full-screen (52b1b29)
+- Convert Admin Control Center into an app-launcher hub with full-screen workspaces (6935828)
+- Redesign admin reimbursement review modal and fix Drive attachment downloads (35843a1)
+- Retire the GitHub database backup workflows (6bf7c1b)
+- Backups: a bad backup setting no longer stops the whole service (282bb84)
+- Let admins edit, categorize and approve a filed claim in one step (e821750)
+- Move the backup_runs migration after the live activity_events one (d00d241)
+- Add nightly Drive backups to tcu-backend with an admin Backups card (8c05274)
+- Speed up activity_events reads and trim Realtime publication (ab54d4c)
+- Coalesce P2P upload disk writes and canonicalize transfer file keys (687ed1c)
+- Fix Windows white screen and Quick Save path failures for LAN file offers (0607546)
+- Fix Windows white-screen bug and optimize LAN file transfers and UI (fcd0f78)
+- fix(reimbursements-zoho): address review findings on bill voiding and partial payments (8613372)
+- docs(reimbursements): document v3 approvals, Zoho Books setup, and help topics (5fd8a2a)
+- feat(zoho): add org-switch safeguard RPC, backend startup check, and spec (562d4fc)
+- chore(android): ignore .kotlin/ directory (7c52488)
+- fix(reimbursements): fix bulk/single approve checks and missing-receipt message (84505b7)
+- feat(reimbursements): implement v3 approvals and Zoho Books integration UI (4d85768)
+- fix(backend): isolate poller errors, persist daily tasks, dedupe attachments (1f2c382)
+- docs(backend): document Zoho Books env vars and webhook route (d4c9725)
+- feat(backend): add Zoho reimbursements worker, payment poller, webhook, and wiring (2ff8178)
+- feat(backend): add Zoho OAuth token source, Books v3 client, and Supabase bindings (3613529)
+- db(reimbursements-zoho): add partial payment, external void, and resend RPCs (235ad90)
+- test(reimbursements-zoho): cover Phase 1 fixes in PGlite security tests (0166a2b)
+- db(reimbursements-zoho): Phase 1 fixes for live-app compatibility, bill numbering, orphan handling, and payments (4b71a89)
+- test(reimbursements-zoho): Phase 1 PGlite security and lifecycle tests (4412715)
+- db(reimbursements-zoho): Phase 1 migration and schema mirror (c4b828c)
+- docs: add spec for reimbursements v3 (Zoho Books bills + approvals) (58a904d)
+
+</details>
+
 ## v6.3.10 - 2026-12-08
 
 ### New

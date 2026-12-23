@@ -1,3 +1,84 @@
+## v7.2.20 - 2026-12-23
+
+### New
+- **ProJets**: Introduced ProJets, an embedded project tracking and management system complete with multi-tenant workspaces, folders, Kanban board and list views, custom fields, checklists, attachments synced to Google Drive, activity history, and org-scoped comments.
+- **Admin Projects**: Added an admin Projects page and project catalog support to scale large catalogs and manage ProJets folders.
+
+### Improved
+- **Desktop Navigation & UI**: Unified desktop navigation directly into the window title bar, consolidated the More/Settings hub, added design tokens with spring motion, and implemented compact, data-dense layouts across desktop views.
+- **Reimbursements**: Redesigned reimbursement modals (New Reimbursement, user detail, and Review & File dialogs) for faster entry, inline previews, safer deletion, and app-wide dropdown theming consistency. Filing no longer emails zips directly to accounts.
+- **Admin & Monitoring**: Moved the TCU backend monitoring card from Settings to Admin Monitoring and added a dismiss button for stuck Zoho sync jobs.
+
+### Fixed
+- **Windows & Shell**: Prevented Windows from painting a classic caption bar over frameless windows, restored window controls and sign-out access on the clock-in/out gate, and stopped the update overlay pulse animation when hidden.
+- **Notifications**: Refined notification popover alignment, category filtering, and left-aligned header popovers.
+
+<details><summary>Full commit list</summary>
+
+- Fix release quality gate: remove unused code and stray template test (0fd0719)
+- Update pubspec.yaml configuration (ca075b2)
+- Prevent Windows from painting classic caption bar over frameless window (da00f6f)
+- Stop UpdateOverlay pulse animation when hidden (95e0c7a)
+- ProJets: upload attachments straight from the app to Drive (5349d08)
+- ProJets: keep task attachments in Google Drive through the VPS (d9e77ba)
+- Add admin Projects page and ProJets project folders (ab58a5f)
+- ProJets: redesign list header, add tabs, search, filters and quick add (bdadc01)
+- ProJets: per-person visibility, shared fields, relationships across lists (92ef075)
+- ProJets: confirm task delete, hide admin-only deletes, readable history (9e0d3d9)
+- Move TCU backend card from Settings to Admin Monitoring (70c05dc)
+- Refine notification popover alignment and category filtering (6301ff0)
+- Improve notification filtering and left-aligned header popover (217adeb)
+- Restore window controls and sign-out access on the clock-in/out gate (7e49f15)
+- Refine ProJets UI and unify desktop navigation into the title bar (241bcc6)
+- Reorganize desktop navigation bar, notifications, and More/Settings hub (16be27b)
+- Consolidate desktop navigation into title bar and add More hub tab (2617174)
+- Integrate desktop navigation header into the window title bar (a2e6a4d)
+- Merge desktop header into title bar and round frameless window corners (db8fd9c)
+- Merge desktop navigation header into the window title bar (6dd7242)
+- Integrate desktop navigation header into the window title bar (a1d1634)
+- Redesign ProJets task detail modal with breadcrumb navigation and searchable assignees (03edb46)
+- ProJets: ClickUp-style grouped list, full task create modal, collapsible sidebar, and modal blurs (e3151ae)
+- Update app shell, dashboard, admin, board, and notification views (5e6ce38)
+- feat(ui): add design tokens, spring motion, standardized blurs, and progressive edges (e94c5ef)
+- v7.0.0+55: Introducing ProJets, TCU Crew's own project tracking and management system. (357ed54)
+- projets: polish Kanban board, collapsible sidebar rail, and avatar tooltips (dbd3874)
+- feat(projets): compact desktop UI, centered task modal, and searchable assignee picker (e1f1af2)
+- fix(projets): show only name and email in assignee picker and clean up dialog controllers (958b1b9)
+- feat(projets): compact desktop UI, centered task modal, draggable/resizable columns, and searchable assignee picker (13b9eb9)
+- fix(projets): resolve openTaskFromLink merge conflict and make ProJets UI compact and data-dense (f78d79d)
+- feat(projets): add custom field editors, checklists, attachments, and activity history to task detail panel (82cfbc1)
+- fix(projets): use FilePicker.pickFiles for file_picker 13 compatibility (6c3e8bb)
+- feat(projets): complete Round 1 daily-use workflow, records, attachments, and activity history (a2f9f90)
+- ProJets: personal saved views, comments locked to their task, notification deep links (539842b)
+- feat(projets): add folders, board view, task detail panel, and org-scoped comments/notifications (da9b128)
+- ProJets: one workspace per organization, tied to the TCU Crew organization (c9d95a1)
+- feat(projets): add multi-tenant ProJets foundations and desktop tab (a29e981)
+- release_mac.sh: accept the base64 GitHub-secret key format (cc2cdcc)
+- release_mac.sh: ignore the Podfile.lock the build rewrites in the clean-tree check (ad3cba7)
+- release_mac.sh: resolve the key path before changing directory (68aa15d)
+- release_mac.sh: create the release if missing; Release workflow accepts an existing release lacking the ticked platforms (4296df1)
+- Cut Actions minutes: CI on PRs/manual only, per-platform release ticks, local Mac release script (491e166)
+- Drop unused tables clickup_list_watchers and app_categories (7bb5a97)
+- Fix mobile layout overflows and reclaim vertical space in staff profile and reimbursement detail views (7fb5326)
+- Scale admin reimbursement project views for large project catalogs (82f9b7d)
+- Align mobile admin experience with desktop and resolve narrow-screen layout issues (beb678b)
+- Align mobile admin panel with desktop apps hub (029528c)
+- Clean up mobile shell navigation and add reimbursement project catalog (f771baf)
+- Re-date dismiss-job migration so it sorts after the already-applied leave migration (9ea97c9)
+- Redesign reimbursement selection bar and Review & File modal (fefc3af)
+- Monitoring: Dismiss button for stuck Zoho sync jobs (cc275f4)
+- Add hotfix release workflow skipping checks with selectable platforms (2073396)
+- Redesign user reimbursement detail modal and fix attachment zoom clipping (910ff96)
+- Update detail-dialog tests for the redesigned claim dialog (5bb58ac)
+- Filing no longer emails the zip to accounts (b5b07a9)
+- Reload reimbursement categories each time a claim screen opens (a27dc0c)
+- Redesign ReimbursementDetailDialog with inline previews and safer delete (ef5c9a2)
+- Redesign reimbursement modals and unify app-wide dropdown theming (804a84b)
+- Redesign New Reimbursement modal for readability and faster entry (7f6f97a)
+- Render Update Available prompt with Markdown ReleaseNotesDialog (5241c7b)
+
+</details>
+
 ## v6.9.10 - 2026-12-17
 
 ### New
